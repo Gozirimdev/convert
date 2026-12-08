@@ -1,0 +1,19 @@
+{
+  "name": "convert",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stellar-native currency conversion with live quotes from the Stellar DEX",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "test": "npm test --workspace=apps/api",
+    "build": "npm run build --workspace=apps/web"
+  }
+}

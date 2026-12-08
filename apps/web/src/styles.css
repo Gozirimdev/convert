@@ -1,0 +1,184 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #14213d;
+  background: #f4f6fb;
+  --accent: #3a5bff;
+  --muted: #5c6784;
+  --line: #e1e6f2;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+a { color: var(--accent); }
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+.brand { font-weight: 800; font-size: 1.3rem; color: #14213d; text-decoration: none; }
+.site-header nav { display: flex; align-items: center; gap: 20px; }
+.site-header nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.site-header nav a:hover { color: var(--accent); }
+.badge {
+  background: #fff3d6;
+  color: #8a5a00;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+  padding: 40px 0 56px;
+}
+.eyebrow { color: var(--accent); font-weight: 700; margin: 0 0 8px; }
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.1; margin: 0 0 16px; }
+.lead { color: var(--muted); font-size: 1.1rem; line-height: 1.5; max-width: 34em; margin: 0; }
+
+/* Quote card */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 30px rgba(20, 33, 61, 0.1);
+}
+.card h2 { margin: 0 0 16px; font-size: 1.2rem; }
+
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 600; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; min-width: 0; }
+
+input, select {
+  padding: 10px 12px;
+  border: 1px solid #cfd6e6;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #fff;
+  color: inherit;
+}
+
+button {
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.swap { background: #e8ecff; color: var(--accent); padding: 8px; font-size: 0.85rem; }
+
+:focus-visible { outline: 3px solid #9db0ff; outline-offset: 2px; }
+
+.error { color: #b3261e; margin: 12px 0 0; }
+
+.quote {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  background: #f4f6fb;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+}
+.quote dt { color: var(--muted); }
+.quote dd { margin: 0; text-align: right; font-weight: 600; }
+
+/* Sections */
+.section { padding: 40px 0; border-top: 1px solid var(--line); }
+.section h2 { margin: 0 0 24px; font-size: 1.6rem; }
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.steps li { background: #fff; border-radius: 14px; padding: 20px; }
+.steps h3 { margin: 12px 0 6px; }
+.steps p { margin: 0; color: var(--muted); line-height: 1.5; }
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e8ecff;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.faq { display: grid; gap: 10px; max-width: 760px; }
+details { background: #fff; border-radius: 12px; padding: 14px 18px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--muted); line-height: 1.5; margin: 10px 0 0; }
+
+/* Footer */
+.site-footer {
+  max-width: 1080px;
+  margin: 24px auto 0;
+  padding: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.site-footer p { margin: 4px 0; }
+
+/* Tablet and below */
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; padding: 24px 0 40px; }
+  .steps { grid-template-columns: 1fr; }
+  .section { padding: 32px 0; }
+}
+
+/* Phones */
+@media (max-width: 520px) {
+  .site-header { padding: 14px 16px; gap: 12px; }
+  .site-header nav { gap: 12px; }
+  .site-header nav a { font-size: 0.85rem; }
+  .brand { font-size: 1.15rem; }
+
+  main { padding: 0 16px; }
+  .site-footer { padding: 20px 16px; }
+
+  .hero h1 { font-size: 1.75rem; }
+  .lead { font-size: 1rem; }
+
+  .card { padding: 18px; border-radius: 14px; }
+
+  /* 16px inputs stop iOS Safari from zooming on focus; 48px is a comfortable tap target. */
+  input, select { font-size: 16px; min-height: 48px; }
+  button { min-height: 48px; }
+  .row { flex-direction: column; }
+  .row select { width: 100%; }
+  select { width: 100%; }
+
+  .quote { grid-template-columns: 1fr; gap: 2px; }
+  .quote dd { text-align: left; margin-bottom: 8px; overflow-wrap: anywhere; }
+
+  .steps li { padding: 16px; }
+  summary { padding: 4px 0; }
+}
+
+/* Very narrow phones: hide the Testnet badge text only if it would wrap the header */
+@media (max-width: 360px) {
+  .site-header nav a[href='#faq'] { display: none; }
+}
