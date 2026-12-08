@@ -16,6 +16,11 @@ const app = createApp({
   corsOrigins,
 });
 
-app.listen(port, () => {
-  console.log(`Convert API listening on port ${port} (Horizon: ${horizonUrl})`);
-});
+// Vercel runs the exported app as a serverless function and must not bind a port.
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`Convert API listening on port ${port} (Horizon: ${horizonUrl})`);
+  });
+}
+
+export default app;
